@@ -1,0 +1,57 @@
+CREAR BASE DE DATOS
+--------------------------
+CREATE DATABASE laboratorio;
+USE laboratorio;
+
+CREATE TABLE informacion (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion TEXT NOT NULL
+);
+
+INSERT INTO informacion (nombre, descripcion) VALUES
+('Academia ADUNI', 'La Academia ADUNI es reconocida por su exigente nivel académico y preparación preuniversitaria.'),
+('Academia César Vallejo', 'La Academia César Vallejo es conocida por su enfoque en la enseñanza personalizada y preparación para exámenes de admisión.');
+
+CREAR WEB PHP
+------------------------------------
+<?php
+// Archivo: config.php - Configuración de la base de datos
+$host = 'localhost';
+$dbname = 'academias';
+$username = 'root'; // Cambiar si usas otro usuario
+$password = ''; // Cambiar si tienes una contraseña
+
+try {
+    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $username, $password);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (PDOException $e) {
+    die("Error de conexión: " . $e->getMessage());
+}
+
+// Archivo: index.php - Página principal
+?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academias ADUNI y César Vallejo</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .academia { border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h2>Información sobre las academias</h2>
+    <?php
+    $stmt = $pdo->query("SELECT nombre, descripcion FROM informacion");
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        echo "<div class='academia'>";
+        echo "<h3>" . htmlspecialchars($row['nombre']) . "</h3>";
+        echo "<p>" . htmlspecialchars($row['descripcion']) . "</p>";
+        echo "</div>";
+    }
+    ?>
+</body>
+</html>

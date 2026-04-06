@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── RESET / BASE ──────────────────────────────────────────────────────────── */
+@layer base {
+  * { box-sizing: border-box; }
+
+  html {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+
+  #root {
+    height: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* Previene zoom al hacer tap en inputs iOS (mínimo 16px) */
+  input, textarea, select { font-size: 16px; }
+
+  /* Oculta highlight azul de tap */
+  * { -webkit-tap-highlight-color: transparent; }
+}
+
+/* ── UTILIDADES MÓVIL ──────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Altura que descuenta la barra del navegador en móviles */
+  .h-screen-safe {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  /* Padding bottom para el home indicator de iPhone */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* Padding top para el notch */
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}
+
+/* ── SCROLLBAR ─────────────────────────────────────────────────────────────── */
+@layer components {
+  .scrollbar-thin::-webkit-scrollbar        { width: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track  { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb  { background: #cbd5e1; border-radius: 2px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+}
+
+/* ── ANIMACIONES ───────────────────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.msg-enter { animation: fadeInUp 0.18s ease-out; }
+
+/* ── FONDO DE CHAT ─────────────────────────────────────────────────────────── */
+.chat-wallpaper {
+  background-color: #efeae2;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4c5a9' fill-opacity='0.3'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ── BURBUJAS ──────────────────────────────────────────────────────────────── */
+.bubble-sent     { border-radius: 8px 0 8px 8px; }
+.bubble-received { border-radius: 0 8px 8px 8px; }
+
+/* ── AUDIO WAVE ────────────────────────────────────────────────────────────── */
+.audio-wave canvas { max-width: 100%; }
+
+/* Ondas animadas en el reproductor de audio */
+@keyframes wave-bar {
+  0%, 100% { transform: scaleY(0.4); }
+  50%       { transform: scaleY(1); }
+}
+.wave-bar {
+  display: inline-block;
+  width: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: wave-bar 0.8s ease-in-out infinite;
+}
+.wave-bar:nth-child(2) { animation-delay: 0.15s; }
+.wave-bar:nth-child(3) { animation-delay: 0.3s; }
+.wave-bar:nth-child(4) { animation-delay: 0.45s; }
+
+/* ── ONLINE DOT ────────────────────────────────────────────────────────────── */
+.online-dot {
+  @apply absolute bottom-0 right-0 w-3 h-3 bg-green-400 border-2 border-white rounded-full;
+}
+
+/* ── BOTTOM SHEET (menú de acciones de mensaje en móvil) ───────────────────── */
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.bottom-sheet-enter {
+  animation: slideUp 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* ── DARK MODE ─────────────────────────────────────────────────────────────── */
+.dark body                               { background-color: #111827; color: #f3f4f6; }
+.dark .chat-wallpaper                    { background-color: #0d1117; background-image: none; }
+.dark .bg-white                          { background-color: #1f2937 !important; }
+.dark .bg-gray-50                        { background-color: #111827 !important; }
+.dark .bg-gray-100                       { background-color: #1f2937 !important; }
+.dark .text-gray-800                     { color: #f3f4f6 !important; }
+.dark .text-gray-700                     { color: #e5e7eb !important; }
+.dark .text-gray-600                     { color: #d1d5db !important; }
+.dark .text-gray-500                     { color: #9ca3af !important; }
+.dark .text-gray-400                     { color: #6b7280 !important; }
+.dark .border-gray-200                   { border-color: #374151 !important; }
+.dark .border-gray-100                   { border-color: #1f2937 !important; }
+.dark .border                            { border-color: #374151; }
+.dark input, .dark textarea, .dark select {
+  background-color: #374151 !important;
+  border-color: #4b5563 !important;
+  color: #f3f4f6 !important;
+}
+.dark input::placeholder, .dark textarea::placeholder { color: #9ca3af; }
+.dark .hover\:bg-gray-50:hover           { background-color: #1f2937 !important; }
+.dark .hover\:bg-gray-100:hover          { background-color: #374151 !important; }
+.dark .scrollbar-thin::-webkit-scrollbar-thumb { background: #4b5563; }
